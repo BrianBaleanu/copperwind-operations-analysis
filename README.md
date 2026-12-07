@@ -1,70 +1,35 @@
-\# Copperwind IT Services: Operational Performance Analysis
+# Copperwind IT Services: Operational Performance Analysis
 
-
-
-\## Project Overview
-
-
+## Project Overview
 
 This project explores operational performance at Copperwind IT Services through an analysis of service tickets, client information, and technician records.
 
-
-
-\## Project Objective
-
-
+## Project Objective
 
 The objective is to identify patterns in ticket volume, technician workload, resolution performance, and customer satisfaction to support data-driven operational decisions.
 
+## Tools and Technologies
 
+- Python
+- JupyterLab
+- Pandas
+- Matplotlib
+- Git and GitHub
 
-\## Tools and Technologies
+## Project Structure
 
+- `data/raw/` — Original datasets
+- `notebooks/` — Data exploration and analysis
+- `output/figures/` — Generated visualizations
 
-
-\- Python
-
-\- JupyterLab
-
-\- Pandas
-
-\- Matplotlib
-
-\- Git and GitHub
-
-
-
-\## Project Structure
-
-
-
-\- `data/raw/` — Original datasets
-
-\- `notebooks/` — Data exploration and analysis
-
-\- `output/figures/` — Generated visualizations
-
-
-
-\## Author
-
-
+## Author
 
 Brian Baleanu
 
-
-
 CIS215 — Final Capstone Project
-
-
 
 December 2026
 
-
-
-\## Project Status
-
-
+## Project Status
 
 In development.
-
