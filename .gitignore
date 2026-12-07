@@ -1,0 +1,14 @@
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Credentials and sensitive information
+.env
+.env.*
+credentials.json
+
+# Data files larger than 10 MB
+# List individual oversized files here
