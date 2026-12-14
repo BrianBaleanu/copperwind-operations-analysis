@@ -37,3 +37,9 @@ In development.
 ## AI Assistance Disclosure
 
 ChatGPT (GPT-6.2) assisted with project organization, Git configuration, Markdown formatting, and Python code guidance. I personally executed the code and Git commands, including the correction of commit author metadata.
+
+---
+
+## 🦖 Need a Break?
+
+[Play Dino Dash!](https://brianbaleanu.github.io/copperwind-operations-analysis/dino-dash/)
