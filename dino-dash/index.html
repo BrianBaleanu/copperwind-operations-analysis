@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Dino Dash</title>
+</head>
+<body style="text-align: center; font-family: monospace;">
+
+    <h1>DINO DASH</h1>
+    <p>Need a break from data analysis?</p>
+    <p>Tap to jump. Hold to jump higher!</p>
+
+
+<canvas id="game" width="650" height="250"
+        tabindex="0"
+        style="border: 2px solid gray;
+               background: #fafafa;
+               touch-action: none;">
+</canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+// ==========================================
+// GAME VARIABLES
+// ==========================================
+
+let dinoY = 180;
+let velocity = 0;
+let cactusX = 650;
+let dactylX = 10000;
+let score = 0;
+let highScore = 0;
+let speed = 3;
+let gameOver = false;
+
+// Track which button initiated the jump
+let jumpInput = null;
+
+// Game settings
+const gravity = 0.20;
+const jumpForce = -7;
+const maxSpeed = 12;
+const speedIncrease = 0.1;
+
+// NEW: Upward velocity retained after release
+const jumpCut = 0.45;
+
+// ==========================================
+// JUMP AND RESTART
+// ==========================================
+
+function jump(input) {
+
+    if (gameOver) {
+        dinoY = 180;
+        velocity = 0;
+        cactusX = 650;
+        dactylX = 10000;
+        score = 0;
+        speed = 3;
+        gameOver = false;
+        jumpInput = null;
+
+    } else if (dinoY === 180 && velocity === 0) {
+
+        velocity = jumpForce;
+
+        // Remember which input started the jump
+        jumpInput = input;
+    }
+}
+
+// ==========================================
+// VARIABLE JUMP HEIGHT
+// ==========================================
+
+function releaseJump(input) {
+
+    // Only release the input that started the jump
+    if (jumpInput === null || jumpInput !== input) {
+        return;
+    }
+
+    // Reduce upward velocity if still ascending
+    if (velocity < 0 && !gameOver) {
+        velocity *= jumpCut;
+    }
+
+    jumpInput = null;
+}
+
+// ==========================================
+// KEYBOARD CONTROLS
+// ==========================================
+
+// Begin jump when the key is pressed
+canvas.addEventListener("keydown", function(event) {
+
+    if (event.code === "Space" ||
+        event.code === "ArrowUp") {
+
+        event.preventDefault();
+
+        if (!event.repeat) {
+            jump(event.code);
+        }
+    }
+});
+
+// Shorten jump when the key is released
+window.addEventListener("keyup", function(event) {
+
+    if (event.code === "Space" ||
+        event.code === "ArrowUp") {
+
+        event.preventDefault();
+        releaseJump(event.code);
+    }
+});
+
+// ==========================================
+// MOUSE AND TOUCHSCREEN CONTROLS
+// ==========================================
+
+// Begin jump when pressing the mouse or screen
+canvas.addEventListener("pointerdown", function(event) {
+
+    event.preventDefault();
+    canvas.focus();
+
+    // Track the pointer even if it leaves the canvas
+    canvas.setPointerCapture(event.pointerId);
+
+    jump(event.pointerId);
+});
+
+// Shorten jump when releasing the mouse or screen
+canvas.addEventListener("pointerup", function(event) {
+    releaseJump(event.pointerId);
+});
+
+// Handle interrupted mouse or touchscreen input
+canvas.addEventListener("pointercancel", function(event) {
+    releaseJump(event.pointerId);
+});
+
+canvas.addEventListener("lostpointercapture", function(event) {
+    releaseJump(event.pointerId);
+});
+
+// Prevent stuck controls when leaving the game
+window.addEventListener("blur", function() {
+    releaseJump(jumpInput);
+});
+
+// ==========================================
+// MAIN GAME LOOP
+// ==========================================
+
+function update() {
+
+    ctx.clearRect(0, 0, 650, 250);
+
+    if (!gameOver) {
+
+        // Gravity and jumping
+        dinoY += velocity;
+        velocity += gravity;
+
+        // Prevent falling through the ground
+        if (dinoY >= 180) {
+            dinoY = 180;
+            velocity = 0;
+            jumpInput = null;
+        }
+
+        // Move cactus
+        cactusX -= speed;
+
+        // Move pterodactyl
+        dactylX -= speed + Math.random() * 4;
+
+        // Respawn cactus and award points
+        if (cactusX < -30) {
+
+            cactusX = 650 + Math.random() * 200;
+            score++;
+
+            // Increase difficulty
+            speed = Math.min(
+                speed + speedIncrease, maxSpeed
+            );
+        }
+
+        // Respawn pterodactyl and award bonus points
+        if (dactylX < -80) {
+
+            dactylX = 5000 + Math.random() * 500;
+            score += 2;
+        }
+
+        // Update high score
+        highScore = Math.max(score, highScore);
+
+        // Cactus collision detection
+        if (
+            cactusX - 8 < 90 &&
+            cactusX + 28 > 43 &&
+            dinoY + 30 > 170 &&
+            dinoY - 15 < 210
+        ) {
+            gameOver = true;
+        }
+
+        // Pterodactyl collision detection
+        if (
+            dactylX - 10 < 90 &&
+            dactylX + 60 > 43 &&
+            dinoY + 30 > 130 &&
+            dinoY - 15 < 162
+        ) {
+            gameOver = true;
+        }
+    }
+
+    // ==========================================
+    // DRAW ENVIRONMENT
+    // ==========================================
+
+    ctx.fillStyle = "gray";
+    ctx.fillRect(0, 210, 650, 2);
+
+    // ==========================================
+    // DRAW DINOSAUR
+    // ==========================================
+
+    ctx.fillStyle = "#444444";
+
+    // Body
+    ctx.fillRect(50, dinoY, 30, 30);
+
+    // Head
+    ctx.fillRect(65, dinoY - 15, 25, 20);
+
+    // Tail
+    ctx.fillRect(43, dinoY + 8, 12, 8);
+
+    // Eye
+    ctx.fillStyle = "white";
+    ctx.fillRect(80, dinoY - 10, 4, 4);
+
+    // ==========================================
+    // DRAW CACTUS
+    // ==========================================
+
+    ctx.fillStyle = "seagreen";
+
+    // Main body
+    ctx.fillRect(cactusX, 170, 20, 40);
+
+    // Left arm
+    ctx.fillRect(cactusX - 8, 180, 10, 8);
+
+    // Right arm
+    ctx.fillRect(cactusX + 18, 175, 10, 8);
+
+    // ==========================================
+    // DRAW PTERODACTYL
+    // ==========================================
+
+    ctx.fillStyle = "brown";
+
+    // Body
+    ctx.fillRect(dactylX, 150, 35, 12);
+
+    // Wing
+    ctx.fillRect(dactylX + 10, 130, 10, 20);
+    ctx.fillRect(dactylX, 130, 10, 8);
+
+    // Head
+    ctx.fillRect(dactylX + 35, 145, 15, 12);
+
+    // Beak
+    ctx.fillRect(dactylX + 50, 150, 10, 5);
+
+    // Tail
+    ctx.fillRect(dactylX - 10, 153, 10, 5);
+
+    // Eye
+    ctx.fillStyle = "white";
+    ctx.fillRect(dactylX + 45, 147, 3, 3);
+
+    // ==========================================
+    // DISPLAY GAME STATISTICS
+    // ==========================================
+
+    ctx.fillStyle = "#444444";
+    ctx.font = "18px monospace";
+
+    ctx.fillText("Score: " + score, 20, 30);
+    ctx.fillText("High Score: " + highScore, 440, 30);
+
+    ctx.font = "12px monospace";
+    ctx.fillText("Speed: " + speed.toFixed(1), 20, 48);
+
+    // ==========================================
+    // GAME OVER SCREEN
+    // ==========================================
+
+    if (gameOver) {
+
+        ctx.fillStyle = "#444444";
+        ctx.font = "bold 30px monospace";
+        ctx.fillText("GAME OVER", 235, 90);
+
+        ctx.font = "16px monospace";
+        ctx.fillText("Press Space to Restart", 220, 120);
+    }
+
+    requestAnimationFrame(update);
+}
+
+// Start game
+update();
+
+</script>
+
+
+</body>
+</html>
