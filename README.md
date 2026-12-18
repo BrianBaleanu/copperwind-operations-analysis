@@ -2,11 +2,27 @@
 
 ## Project Overview
 
-This project explores operational performance at Copperwind IT Services through an analysis of service tickets, client information, and technician records.
+This project examines operational performance at Copperwind IT Services, a fictional managed IT services provider. Using 900 service tickets, 40 client records, and 8 technician records, the analysis evaluates technician workload, resolution performance, and reported customer satisfaction. The project emphasizes data integrity, ethical considerations, reproducibility, and evidence-based decision-making.
+
+## Analysis Question
+
+How do technician workload and service periods relate to ticket resolution performance and reported customer satisfaction at Copperwind IT Services?
 
 ## Project Objective
 
 The objective is to identify patterns in ticket volume, technician workload, resolution performance, and customer satisfaction to support data-driven operational decisions.
+
+## Data Sources
+
+The datasets were provided through the CIS215 Chapter 12 Course Data Pack and accessed on December 6, 2026.
+
+| Dataset | Format | Records |
+|---|---|---:|
+| copperwind_tickets_full.csv | CSV | 900 |
+| copperwind_clients.json | JSON | 40 |
+| copperwind_technicians.csv | CSV | 8 |
+
+The analysis covers January 2024 through June 2026. Additional information regarding data provenance and ethical considerations can be found in [Data Documentation](data/README.md).
 
 ## Tools and Technologies
 
@@ -15,6 +31,7 @@ The objective is to identify patterns in ticket volume, technician workload, res
 - Pandas
 - Matplotlib
 - Git and GitHub
+- ChatGPT (GPT-6.2) **see AI assistance disclosure*
 
 ## Project Structure
 
