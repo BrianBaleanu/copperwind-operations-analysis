@@ -53,7 +53,15 @@ In development.
 
 ## AI Assistance Disclosure
 
-ChatGPT (GPT-6.2) assisted with project organization, Git configuration, Markdown formatting, and Python code guidance. I personally executed the code and Git commands, including the correction of commit author metadata.
+ChatGPT (GPT-6.2 Sol High) assisted with project organization, Git configuration, Markdown formatting, and Python code guidance. I personally executed the code and Git commands, including the correction of commit author metadata. 
+
+ChatGPT (GPT-6.2 Sol High) recommended additions to the project including: 
+- Improving visualization accessibility through grayscale readability, patterned bars, and numerical labels.
+- Performing referential integrity validation before merging datasets.
+- Reviewing documentation, relative file paths, and visualization exports.
+- Removing unnecessary verbiage and cleaning up my analysis.
+
+AI was also used for guidance with terminal commands.
 
 ---
 
